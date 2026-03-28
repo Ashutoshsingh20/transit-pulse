@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransitPulse Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(120deg, #84fab0, #8fd3f4);
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .card {
+            margin: 15px 0;
+            padding: 10px 20px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TransitPulse Dashboard</h1>
+        <div id="dashboard"></div>
+        <a href="#" class="btn" id="refresh-btn">Refresh Data</a>
+    </div>
+
+    <script>
+        const fetchDashboard = async () => {
+            const response = await fetch('/dashboard');
+            const data = await response.json();
+            const dashboard = document.getElementById('dashboard');
+            dashboard.innerHTML = `
+                <div class="card">Assets: ${data.assets}</div>
+                <div class="card">Open Tickets: ${data.openTickets}</div>
+                <div class="card">Closed Tickets: ${data.closedTickets}</div>
+                <div class="card">Energy Logs: ${data.energyLogs}</div>
+            `;
+        };
+
+        document.getElementById('refresh-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            fetchDashboard();
+        });
+
+        fetchDashboard();
+    </script>
+</body>
+</html>
